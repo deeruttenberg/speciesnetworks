@@ -1,3 +1,11 @@
+# Kay2024.R
+# Analysis script for "Social network variation in Camponotus and Diacamma ants"
+# Reference: Kay et al. (2024). Journal of Insect Behavior (in press)
+#
+# This script performs permutation tests on variance differences between species.
+# Dependencies: lme4, tidyverse, stringr, ggplot2, broom.mixed, wesanderson, lmerTest
+# Data files: CFQ_data.csv, DFQ_data.csv, IFQ_data.csv, PFQ_data.csv, RFQ_data.csv
+
 library(lme4)
 library(tidyverse)
 library(stringr)
