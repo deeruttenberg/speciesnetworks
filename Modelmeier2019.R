@@ -1,3 +1,11 @@
+# Modelmeier2019.R
+# Analysis script for "Trophallaxis network analysis reveals social structure in ant colonies"
+# Reference: Modlmeier et al. (2019). Behavioral Ecology and Sociobiology, 73: 45.
+#
+# This script calculates assortativity and performs randomizations on a trophallaxis interaction network.
+# Dependencies: dplyr, igraph
+# Data file: Colony_3_trophallaxis_final.csv
+
 setwd("~/Downloads/Modlmeier2019")
 library(dplyr)
 library(igraph)
