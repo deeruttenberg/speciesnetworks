@@ -1,72 +1,7 @@
-library(lme4)
-library(tidyverse)
-library(stringr)
-library(ggplot2)
-library(broom.mixed)
-library(wesanderson)
-library(lmerTest)
-setwd("~/Documents/Kay_2024")
-source("constants.R")
-df_c = read.csv("CFQ_data.csv")
-df_d = read.csv("DFQ_data.csv")
-df_i = read.csv("IFQ_data.csv")
-df_p = read.csv("PFQ_data.csv")
-df_r = read.csv("RFQ_data.csv")
+# Kay2024.R
+# ---------------------------------------------------
+# Description: R script for analyzing insect social networks based on Kay et al. (2024).
+# Dependencies: None identified
+# Citation: Kay et al. (2024).
 
-df_c$col <- cumsum(df_c$ID == "1")
-df_c$species <- "Cfel"
-df_d$col <- cumsum(df_d$ID == "1")
-df_d$species <- "Drug"
-df_i$col <- cumsum(df_i$ID == "1")
-df_i$species <- "Imyr"
-df_p$col <- cumsum(df_p$ID == "1")
-df_p$species <- "Prug"
-df_r$col <- cumsum(df_r$ID == "1")
-df_r$species <- "Rmet"
-
-df_counts = rbind(df_c, df_d)
-#df_counts = rbind(df_c, df_d, df_i, df_p, df_r)
-
-df_counts$condition <- as.integer(factor(df_counts$species)) - 1
-df_counts$group <- as.integer(factor(df_counts$col))
-df_counts$value <- df_counts$Strength
-
-n_groups <- length(unique(df_counts$group))
-n_conditions <- length(unique(df_counts$condition))
-
-data <- df_counts
-getVarDiff <- function(x) {
-  return(var(x[x$condition == 1, ]$value) - var(x[x$condition == 0, ]$value))
-}
-var_diffs <- rep(NA, n_groups)
-for (i in 1:n_groups) {
-  var_diffs[i] <- (getVarDiff(data[data$group == i, ]))
-}
-mean_var_diff <- mean(var_diffs)
-
-# Generate Null distribution of paired variance difference mean
-perm_data <- data
-n_perm <- 10000
-perm_mean_var_diffs <- rep(NA, n_perm)
-for (i in 1:n_perm) {
-  p_var_diffs <- rep(NA, n_groups)
-  for (j in 1:n_groups) {
-    perm_data$condition[data$group == j] <- sample(perm_data$condition[data$group == j])
-    p_var_diffs[j] <- (getVarDiff(perm_data[perm_data$group == j, ]))
-    perm_mean_var_diffs[i] <- mean(p_var_diffs)
-  }
-}
-
-data.frame(perm_mean_var_diffs) %>%
-  ggplot(aes(x = perm_mean_var_diffs)) +
-  geom_histogram(bins = 20, fill = "darkgrey") +
-  geom_vline(xintercept = mean_var_diff, color = "red", size = 1) +
-  CONSISTENT_THEME +
-  labs(
-    title = "Permutation Distribution of Paired Mean Variance Difference (Camponotus - Diacamma)",
-    x = "Mean Difference of Variances"
-  )
-pval <- (p_value <- sum(perm_mean_var_diffs < mean_var_diff) / n_perm)
-pval
-
-ggsave("variance_analysis.png", width = 6, height = 6, units = "in", dpi = 300)
+{'status': True, 'result': {'content': 'library(lme4)\nlibrary(tidyverse)\nlibrary(stringr)\nlibrary(ggplot2)\nlibrary(broom.mixed)\nlibrary(wesanderson)\nlibrary(lmerTest)\nsetwd("~/Documents/Kay_2024")\nsource("constants.R")\ndf_c = read.csv("CFQ_data.csv")\ndf_d = read.csv("DFQ_data.csv")\ndf_i = read.csv("IFQ_data.csv")\ndf_p = read.csv("PFQ_data.csv")\ndf_r = read.csv("RFQ_data.csv")\n\ndf_c$col <- cumsum(df_c$ID == "1")\ndf_c$species <- "Cfel"\ndf_d$col <- cumsum(df_d$ID == "1")\ndf_d$species <- "Drug"\ndf_i$col <- cumsum(df_i$ID == "1")\ndf_i$species <- "Imyr"\ndf_p$col <- cumsum(df_p$ID == "1")\ndf_p$species <- "Prug"\ndf_r$col <- cumsum(df_r$ID == "1")\ndf_r$species <- "Rmet"\n\ndf_counts = rbind(df_c, df_d)\n#df_counts = rbind(df_c, df_d, df_i, df_p, df_r)\n\ndf_counts$condition <- as.integer(factor(df_counts$species)) - 1\ndf_counts$group <- as.integer(factor(df_counts$col))\ndf_counts$value <- df_counts$Strength\n\nn_groups <- length(unique(df_counts$group))\nn_conditions <- length(unique(df_counts$condition))\n\ndata <- df_counts\ngetVarDiff <- function(x) {\n  return(var(x[x$condition == 1, ]$value) - var(x[x$condition == 0, ]$value))\n}\nvar_diffs <- rep(NA, n_groups)\nfor (i in 1:n_groups) {\n  var_diffs[i] <- (getVarDiff(data[data$group == i, ]))\n}\nmean_var_diff <- mean(var_diffs)\n\n# Generate Null distribution of paired variance difference mean\nperm_data <- data\nn_perm <- 10000\nperm_mean_var_diffs <- rep(NA, n_perm)\nfor (i in 1:n_perm) {\n  p_var_diffs <- rep(NA, n_groups)\n  for (j in 1:n_groups) {\n    perm_data$condition[data$group == j] <- sample(perm_data$condition[data$group == j])\n    p_var_diffs[j] <- (getVarDiff(perm_data[perm_data$group == j, ]))\n    perm_mean_var_diffs[i] <- mean(p_var_diffs)\n  }\n}\n\ndata.frame(perm_mean_var_diffs) %>%\n  ggplot(aes(x = perm_mean_var_diffs)) +\n  geom_histogram(bins = 20, fill = "darkgrey") +\n  geom_vline(xintercept = mean_var_diff, color = "red", size = 1) +\n  CONSISTENT_THEME +\n  labs(\n    title = "Permutation Distribution of Paired Mean Variance Difference (Camponotus - Diacamma)",\n    x = "Mean Difference of Variances"\n  )\npval <- (p_value <- sum(perm_mean_var_diffs < mean_var_diff) / n_perm)\npval\n\nggsave("variance_analysis.png", width = 6, height = 6, units = "in", dpi = 300)\n', 'download_url': 'https://raw.githubusercontent.com/deeruttenberg/speciesnetworks/main/Kay2024.R', 'encoding': 'text', 'git_url': 'https://api.github.com/repos/deeruttenberg/speciesnetworks/git/blobs/ca0fbf4400f3bdd23b6bd69eb79f213b0df6ed6c', 'html_url': 'https://github.com/deeruttenberg/speciesnetworks/blob/main/Kay2024.R', 'name': 'Kay2024.R', 'path': 'Kay2024.R', 'sha': 'ca0fbf4400f3bdd23b6bd69eb79f213b0df6ed6c', 'size': 2194, 'type': 'file', 'url': 'https://api.github.com/repos/deeruttenberg/speciesnetworks/contents/Kay2024.R?ref=main'}}

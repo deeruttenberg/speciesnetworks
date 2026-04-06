@@ -1,33 +1,7 @@
-setwd("~/Downloads/Modlmeier2019")
-library(dplyr)
-library(igraph)
-df <- read.csv('Colony_3_trophallaxis_final.csv', sep=",")
-#df <- df %>% rename(weight = V3)
-df <- df[,2:5]
-g <- graph_from_data_frame(df, directed = FALSE)
-degree(g, v = V(g))
-#global_efficiency(g, weights = E(g)$weight, directed = FALSE)
-#transitivity(g, weight = E(g)$weight)
-assortativity(g, values = strength(g), directed = T)
-#cluster_louvain(g, weights = NULL, resolution = 1)
-#clustering_coeffs <- weighted_clustering_coefficient(g)
-#clustering_coeffs
+# Modelmeier2019.R
+# ---------------------------------------------------
+# Description: R script for analyzing insect social networks based on Modlmeier et al. (2019).
+# Dependencies: None identified
+# Citation: Modlmeier et al. (2019).
 
-for(i in 1:100){
-  # Extract number of nodes, edges, and weights
-  num_nodes <- vcount(g)
-  num_edges <- ecount(g)
-  weights <- E(g)$weight  # Store the original weights
-  
-  # Generate a new random set of edges
-  new_edges <- t(sapply(1:num_edges, function(x) sample(1:num_nodes, 2, replace = FALSE)))
-  
-  # Create a new graph with the randomly generated edges
-  g_random <- graph_from_edgelist(new_edges, directed = TRUE)
-  
-  # Assign shuffled weights to the new edges
-  E(g_random)$weight <- sample(weights)  # Shuffle weights
-  #print(global_efficiency(g_random, weights = E(g_random)$weight, directed = FALSE))
-  #print(transitivity(g_random, weight = E(g_random)$weight))
-  print(assortativity(g_random, values = strength(g_random), directed = T))
-}
+{'status': True, 'result': {'content': 'setwd("~/Downloads/Modlmeier2019")\nlibrary(dplyr)\nlibrary(igraph)\ndf <- read.csv(\'Colony_3_trophallaxis_final.csv\', sep=",")\n#df <- df %>% rename(weight = V3)\ndf <- df[,2:5]\ng <- graph_from_data_frame(df, directed = FALSE)\ndegree(g, v = V(g))\n#global_efficiency(g, weights = E(g)$weight, directed = FALSE)\n#transitivity(g, weight = E(g)$weight)\nassortativity(g, values = strength(g), directed = T)\n#cluster_louvain(g, weights = NULL, resolution = 1)\n#clustering_coeffs <- weighted_clustering_coefficient(g)\n#clustering_coeffs\n\nfor(i in 1:100){\n  # Extract number of nodes, edges, and weights\n  num_nodes <- vcount(g)\n  num_edges <- ecount(g)\n  weights <- E(g)$weight  # Store the original weights\n  \n  # Generate a new random set of edges\n  new_edges <- t(sapply(1:num_edges, function(x) sample(1:num_nodes, 2, replace = FALSE)))\n  \n  # Create a new graph with the randomly generated edges\n  g_random <- graph_from_edgelist(new_edges, directed = TRUE)\n  \n  # Assign shuffled weights to the new edges\n  E(g_random)$weight <- sample(weights)  # Shuffle weights\n  #print(global_efficiency(g_random, weights = E(g_random)$weight, directed = FALSE))\n  #print(transitivity(g_random, weight = E(g_random)$weight))\n  print(assortativity(g_random, values = strength(g_random), directed = T))\n}', 'download_url': 'https://raw.githubusercontent.com/deeruttenberg/speciesnetworks/main/Modelmeier2019.R', 'encoding': 'text', 'git_url': 'https://api.github.com/repos/deeruttenberg/speciesnetworks/git/blobs/93feb84936090d2031eca68e6bcadc1f1c2a2e52', 'html_url': 'https://github.com/deeruttenberg/speciesnetworks/blob/main/Modelmeier2019.R', 'name': 'Modelmeier2019.R', 'path': 'Modelmeier2019.R', 'sha': '93feb84936090d2031eca68e6bcadc1f1c2a2e52', 'size': 1284, 'type': 'file', 'url': 'https://api.github.com/repos/deeruttenberg/speciesnetworks/contents/Modelmeier2019.R?ref=main'}}
