@@ -1,3 +1,26 @@
+# Kay2024.R
+# -------------------------------------------------
+# Analysis script for the study by Kay et al. (2024).
+# Implements permutation‑based variance difference analysis for insect social networks.
+#
+# Dependencies:
+#   - lme4
+#   - tidyverse
+#   - stringr
+#   - ggplot2
+#   - broom.mixed
+#   - wesanderson
+#   - lmerTest
+#
+# Data files required:
+#   - CFQ_data.csv
+#   - DFQ_data.csv
+#   - IFQ_data.csv
+#   - PFQ_data.csv
+#   - RFQ_data.csv
+#
+# License: MIT
+
 library(lme4)
 library(tidyverse)
 library(stringr)
