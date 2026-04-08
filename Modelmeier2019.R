@@ -1,3 +1,16 @@
+# Modelmeier2019.R
+# -------------------------------------------------
+# Network analysis script reproducing the methodology of Modlmeier et al. (2019).
+#
+# Dependencies:
+#   - dplyr
+#   - igraph
+#
+# Data file required:
+#   - Colony_3_trophallaxis_final.csv
+#
+# License: MIT
+
 setwd("~/Downloads/Modlmeier2019")
 library(dplyr)
 library(igraph)
