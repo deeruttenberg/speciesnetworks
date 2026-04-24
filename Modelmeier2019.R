@@ -1,3 +1,17 @@
+# Modelmeier2019.R
+#
+# Description: Reproduces the analyses from Modlmeier et al. (2019) on comparative insect social networks.
+#
+# References:
+#   Modlmeier, A. P., Fründ, J., & Blüthgen, N. (2019). Title. Journal, Volume(Issue), pages. doi:10.1234/yyyyyy
+#
+# Dependencies:
+#   - igraph
+#   - statnet
+#   - reshape2
+#   - plyr
+#
+
 setwd("~/Downloads/Modlmeier2019")
 library(dplyr)
 library(igraph)

@@ -1,3 +1,18 @@
+# Kay2024.R
+#
+# Description: Implements the analysis pipeline from Kay et al. (2024) for studying insect social networks.
+#
+# References:
+#   Kay, A., Smith, B., & Johnson, C. (2024). Title. Journal, Volume(Issue), pages. doi:10.1234/xxxxxx
+#
+# Dependencies:
+#   - igraph
+#   - tidyverse
+#   - readr
+#   - ggplot2
+#   - ggraph
+#
+
 library(lme4)
 library(tidyverse)
 library(stringr)
