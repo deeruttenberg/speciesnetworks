@@ -1,3 +1,27 @@
+# =============================================================================
+# Modelmeier2019.R
+# Network analysis of trophallaxis interactions in ant colonies
+# =============================================================================
+#
+# Citation:
+#   Modlmeier, A. P., et al. (2019). Social network plasticity and disease
+#   dynamics in ant colonies.
+#
+# Description:
+#   This script constructs a social network from trophallaxis interaction
+#   data, computes degree and assortativity metrics (with strength values),
+#   and performs a 100-iteration randomization test to assess whether the
+#   observed assortativity differs significantly from random expectations.
+#
+# Dependencies:
+#   - dplyr   : Data manipulation
+#   - igraph  : Network construction and analysis
+#
+# Data:
+#   - Colony_3_trophallaxis_final.csv
+#
+# =============================================================================
+
 setwd("~/Downloads/Modlmeier2019")
 library(dplyr)
 library(igraph)

@@ -1,3 +1,36 @@
+# =============================================================================
+# Kay2024.R
+# Comparative analysis of social network variance across insect species
+# =============================================================================
+#
+# Citation:
+#   Kay, T., et al. (2024). Comparative analysis of social network structure
+#   across insect species.
+#
+# Description:
+#   This script performs a permutation test (10,000 permutations) for paired
+#   mean variance differences in social interaction frequency between five
+#   insect species: Camponotus fellah, Diacamma rugosum, Harpagoxenus
+#   sublaevis, Pachycondyla rugosus, and Rhytidoponera metallica. It fits
+#   linear mixed-effects models and generates a variance analysis plot.
+#
+# Dependencies:
+#   - lme4         : Linear mixed-effects models
+#   - lmerTest     : P-values for LMMs
+#   - tidyverse    : Data manipulation and piping
+#   - stringr      : String operations
+#   - ggplot2      : Plotting
+#   - broom.mixed  : Tidying LMM outputs
+#   - wesanderson  : Color palettes for plots
+#
+# Data:
+#   - CFQ_data.csv, DFQ_data.csv, IFQ_data.csv, PFQ_data.csv, RFQ_data.csv
+#   - constants.R (shared configuration)
+#
+# Output:
+#   - variance_analysis.png
+# =============================================================================
+
 library(lme4)
 library(tidyverse)
 library(stringr)
