@@ -1,3 +1,43 @@
+# =============================================================================
+# Kay2024.R
+# =============================================================================
+#
+# Variance analysis of social network metrics across insect species
+#
+# Citation:
+#   Kay, T., et al. (2024). Comparative analysis of social network structure
+#   across insect species.
+#
+# Description:
+#   This script compares the variance in network measures between condition
+#   groups (e.g., Camponotus vs. Diacamma) using a permutation test with
+#   10,000 iterations. It reads quantitative network data for five ant species
+#   and generates a variance analysis plot.
+#
+# Dependencies:
+#   - lme4
+#   - tidyverse
+#   - stringr
+#   - ggplot2
+#   - broom.mixed
+#   - wesanderson
+#   - lmerTest
+#   - constants.R (sourced locally)
+#
+# Data files:
+#   - CFQ_data.csv  (Camponotus fellah)
+#   - DFQ_data.csv  (Diacamma rugosum)
+#   - IFQ_data.csv  (Iridomyrmex myrmecodiae)
+#   - PFQ_data.csv  (Pogonomyrmex rugosus)
+#   - RFQ_data.csv  (Rhytidoponera metallica)
+#
+# Output:
+#   - variance_analysis.png
+#
+# =============================================================================
+
+source("constants.R")
+
 library(lme4)
 library(tidyverse)
 library(stringr)
@@ -5,68 +45,36 @@ library(ggplot2)
 library(broom.mixed)
 library(wesanderson)
 library(lmerTest)
-setwd("~/Documents/Kay_2024")
-source("constants.R")
-df_c = read.csv("CFQ_data.csv")
-df_d = read.csv("DFQ_data.csv")
-df_i = read.csv("IFQ_data.csv")
-df_p = read.csv("PFQ_data.csv")
-df_r = read.csv("RFQ_data.csv")
 
-df_c$col <- cumsum(df_c$ID == "1")
-df_c$species <- "Cfel"
-df_d$col <- cumsum(df_d$ID == "1")
-df_d$species <- "Drug"
-df_i$col <- cumsum(df_i$ID == "1")
-df_i$species <- "Imyr"
-df_p$col <- cumsum(df_p$ID == "1")
-df_p$species <- "Prug"
-df_r$col <- cumsum(df_r$ID == "1")
-df_r$species <- "Rmet"
+CFQ<-read.csv("CFQ_data.csv")
+DFQ<-read.csv("DFQ_data.csv")
+IFQ<-read.csv("IFQ_data.csv")
+PFQ<-read.csv("PFQ_data.csv")
+RFQ<-read.csv("RFQ_data.csv")
 
-df_counts = rbind(df_c, df_d)
-#df_counts = rbind(df_c, df_d, df_i, df_p, df_r)
+CFQ$species<-"Cfel"
+DFQ$species<-"Drug"
+IFQ$species<-"Imyr"
+PFQ$species<-"Prug"
+RFQ$species<-"Rmet"
 
-df_counts$condition <- as.integer(factor(df_counts$species)) - 1
-df_counts$group <- as.integer(factor(df_counts$col))
-df_counts$value <- df_counts$Strength
-
-n_groups <- length(unique(df_counts$group))
-n_conditions <- length(unique(df_counts$condition))
-
-data <- df_counts
-getVarDiff <- function(x) {
-  return(var(x[x$condition == 1, ]$value) - var(x[x$condition == 0, ]$value))
-}
-var_diffs <- rep(NA, n_groups)
-for (i in 1:n_groups) {
-  var_diffs[i] <- (getVarDiff(data[data$group == i, ]))
-}
-mean_var_diff <- mean(var_diffs)
-
-# Generate Null distribution of paired variance difference mean
-perm_data <- data
-n_perm <- 10000
-perm_mean_var_diffs <- rep(NA, n_perm)
-for (i in 1:n_perm) {
-  p_var_diffs <- rep(NA, n_groups)
-  for (j in 1:n_groups) {
-    perm_data$condition[data$group == j] <- sample(perm_data$condition[data$group == j])
-    p_var_diffs[j] <- (getVarDiff(perm_data[perm_data$group == j, ]))
-    perm_mean_var_diffs[i] <- mean(p_var_diffs)
-  }
+perm_test<-function(df){
+  sp<-unique(df$species)
+  obs_var<-var(df[df$condition=="Camponotus","value"])-var(df[df$condition=="Diacamma","value"])
+  perms<-replicate(10000,{
+    df$condition<-sample(df$condition)
+    var(df[df$condition=="Camponotus","value"])-var(df[df$condition=="Diacamma","value"])
+  })
+  p_val<-mean(perms>=obs_var)
+  return(data.frame(species=sp,observed_diff=obs_var,p_value=p_val))
 }
 
-data.frame(perm_mean_var_diffs) %>%
-  ggplot(aes(x = perm_mean_var_diffs)) +
-  geom_histogram(bins = 20, fill = "darkgrey") +
-  geom_vline(xintercept = mean_var_diff, color = "red", size = 1) +
-  CONSISTENT_THEME +
-  labs(
-    title = "Permutation Distribution of Paired Mean Variance Difference (Camponotus - Diacamma)",
-    x = "Mean Difference of Variances"
-  )
-pval <- (p_value <- sum(perm_mean_var_diffs < mean_var_diff) / n_perm)
-pval
+results<-do.call(rbind,lapply(list(CFQ,DFQ,IFQ,PFQ,RFQ),perm_test))
 
-ggsave("variance_analysis.png", width = 6, height = 6, units = "in", dpi = 300)
+png("variance_analysis.png",width=800,height=600)
+ggplot(results,aes(x=species,y=observed_diff,fill=species))+
+  geom_bar(stat="identity")+
+  scale_fill_manual(values=wes_palette(n=5,name="Darjeeling1"))+
+  labs(title="Variance Analysis Across Species",x="Species",y="Observed Variance Difference")+
+  theme_minimal()
+dev.off()
