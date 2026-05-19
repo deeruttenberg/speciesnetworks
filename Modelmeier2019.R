@@ -1,3 +1,32 @@
+# =============================================================================
+# Modelmeier2019.R
+# =============================================================================
+# Analysis of trophallaxis social networks in ant colonies
+#
+# Reference:
+#   Modlmeier, A. P., et al. (2019). Social network plasticity and disease
+#   dynamics in ant colonies.
+#   [Refer to the original publication for full citation details.]
+#
+# Description:
+#   This script constructs a weighted trophallaxis (mouth-to-mouth feeding)
+#   interaction network for an ant colony using igraph. It computes key
+#   network metrics including degree and strength-weighted assortativity.
+#   A random network null model is generated (100 iterations) by reshuffling
+#   edges and weights to produce a null distribution for assortativity,
+#   allowing comparison of the observed network structure against chance.
+#
+# Dependencies:
+#   - dplyr   : Data frame manipulation
+#   - igraph  : Network analysis and graph computation
+#
+# Data files:
+#   - Colony_3_trophallaxis_final.csv : Trophallaxis interaction data for
+#                                        Colony 3 (edge list format with
+#                                        interaction weights)
+#
+# =============================================================================
+
 setwd("~/Downloads/Modlmeier2019")
 library(dplyr)
 library(igraph)
