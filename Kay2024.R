@@ -1,3 +1,40 @@
+# =============================================================================
+# Kay2024.R
+# =============================================================================
+# Analysis of social network variance across ant species
+#
+# Reference:
+#   Kay, T., et al. (2024). Species differences in social network structure
+#   and their implications for collective behavior.
+#   [Refer to the original publication for full citation details.]
+#
+# Description:
+#   This script performs a permutation-based comparison of variance in social
+#   interaction strength between ant species (Camponotus fellah and Diacamma
+#   rugosum). It computes paired variance differences across colony groups
+#   and tests their significance against a null distribution generated via
+#   10,000 permutations. Results are visualized as a histogram of the
+#   permutation distribution with the observed statistic marked.
+#
+# Dependencies:
+#   - lme4         : Linear mixed-effects models
+#   - tidyverse    : Data manipulation and visualization (dplyr, ggplot2, etc.)
+#   - stringr      : String manipulation utilities
+#   - ggplot2      : Plotting (also included via tidyverse)
+#   - broom.mixed  : Tidying methods for mixed models
+#   - wesanderson  : Color palettes for plots
+#   - lmerTest     : p-values for lmer models via Satterthwaite approximation
+#
+# Data files:
+#   - CFQ_data.csv : Camponotus fellah frequency/quantity data
+#   - DFQ_data.csv : Diacamma rugosum frequency/quantity data
+#   - IFQ_data.csv : Imyr frequency/quantity data
+#   - PFQ_data.csv : Prug frequency/quantity data
+#   - RFQ_data.csv : Rmet frequency/quantity data
+#   - constants.R  : Shared constants (e.g., CONSISTENT_THEME for plots)
+#
+# =============================================================================
+
 library(lme4)
 library(tidyverse)
 library(stringr)
